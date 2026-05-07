@@ -1,413 +1,492 @@
-# KAFIL-SUG'URTA OSAGO PLATFORMASI
+# 🚗 KAFIL-SUG'URTA OSAGO PLATFORMASI
 
-KAFIL-SUG'URTA kompaniyasining OSAGO sug'urta mahsuloti uchun tashqi API bilan integratsiya qilingan production-ready backend platforma.
+KAFIL-SUG'URTA kompaniyasining OSAGO sug'urta mahsuloti uchun ishlab chiqilgan production-ready backend platforma.
 
-## 📋 Texnologiyalar
+Platforma tashqi sug'urta API'lari, payment tizimlari va referral engine bilan integratsiya qilingan.
 
-- **Python 3.12+**
-- **Django 5+**
-- **Django REST Framework**
-- **PostgreSQL**
-- **Redis**
-- **Celery**
-- **JWT Authentication (SimpleJWT)**
-- **Jazzmin Admin Panel**
-- **drf-spectacular** (Swagger/OpenAPI)
-- **WeasyPrint** (PDF generation)
-- **Requests** (HTTP client)
-- **python-dotenv** (Environment variables)
-- **Pillow** (Image processing)
-- **QRCode** (QR generation)
+---
 
-## 🚀 Xususiyatlar
+# 📌 Texnologiyalar
 
-### Auth & User System
-- ✅ SMS OTP orqali authentication
-- ✅ JWT tokens (access/refresh)
-- ✅ Spam protection (1 SMS/minut)
-- ✅ Custom user model
-- ✅ Referral system
+## Backend
 
-### OSAGO Policy Management
-- ✅ KAFIL API bilan integratsiya
-- ✅ Premium hisoblash
-- ✅ Policy creation va tracking
-- ✅ PDF generation QR code bilan
-- ✅ Policy status synchronization
+* Python 3.12+
+* Django 5+
+* Django REST Framework
 
-### Payment System
-- ✅ Click, Payme, Uzum uchun universal architecture
-- ✅ Callback handling
-- ✅ Idempotency
-- ✅ Duplicate payment protection
-- ✅ Transaction atomicity
+## Database & Cache
 
-### Referral System
-- ✅ Referral link tracking
-- ✅ Cookie-based tracking
-- ✅ Bonus calculation
-- ✅ Statistics
+* PostgreSQL
+* Redis
 
-### Admin Panel
-- ✅ Jazzmin professional dashboard
-- ✅ Advanced filtering va search
-- ✅ CSV export
-- ✅ Custom actions
-- ✅ Bulk operations
+## Async Tasks
 
-## 📦 O'rnatish
+* Celery
 
-### 1. Virtual Environment yaratish
+## Authentication
+
+* JWT Authentication (SimpleJWT)
+* SMS OTP Verification
+
+## Admin Panel
+
+* Django Jazzmin
+
+## Documentation
+
+* drf-spectacular (Swagger/OpenAPI)
+
+## PDF Generation
+
+* WeasyPrint
+* QRCode
+
+## Utilities
+
+* Requests
+* Pillow
+* python-dotenv
+
+---
+
+# 🚀 Asosiy Funksiyalar
+
+## 🔐 Auth & User System
+
+* SMS OTP authentication
+* JWT access/refresh tokens
+* Spam protection
+* Custom User model
+* Referral system
+
+## 🚘 OSAGO Sug'urta Tizimi
+
+* KAFIL API integratsiyasi
+* Sug'urta narxini hisoblash
+* Polis yaratish
+* Polis status tracking
+* PDF polis generation
+* QR code support
+
+## 💳 Payment System
+
+* Click integration
+* Payme integration
+* Uzum integration
+* Callback handling
+* Idempotency protection
+* Duplicate payment protection
+
+## 👥 Referral System
+
+* Referral links
+* Cookie tracking
+* Bonus calculation
+* Referral statistics
+
+## 🛠 Admin Panel
+
+* Jazzmin dashboard
+* Advanced filtering
+* Search system
+* CSV export
+* Bulk actions
+* Statistics dashboard
+
+---
+
+# 📦 O'rnatish
+
+## 1. Repository clone qilish
 
 ```bash
-# Windows
-python -m venv venv
-venv\Scripts\activate
+git clone https://github.com/USERNAME/kafil-osago.git
 
-# Linux/Mac
+cd kafil-osago
+```
+
+---
+
+## 2. Virtual Environment yaratish
+
+### Windows
+
+```bash
+python -m venv venv
+
+venv\Scripts\activate
+```
+
+### Linux / Mac
+
+```bash
 python3 -m venv venv
+
 source venv/bin/activate
 ```
 
-### 2. Dependencies o'rnatish
+---
+
+## 3. Dependencies o'rnatish
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Environment variables
+---
 
-```bash
-cp .env.example .env
-# .env faylini o'z sozlamalaringiz bilan to'ldiring
+# ⚙️ Environment Variables
+
+`.env` fayl yarating:
+
+```env
+DEBUG=True
+
+SECRET_KEY=your-secret-key
+
+ALLOWED_HOSTS=127.0.0.1,localhost
+
+DB_NAME=kafil_osago
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_HOST=localhost
+DB_PORT=5432
+
+REDIS_HOST=127.0.0.1
+REDIS_PORT=6379
+
+KAFIL_API_URL=https://api.kafil.uz
+KAFIL_API_TOKEN=your-token
+
+CLICK_SECRET_KEY=your-click-key
+PAYME_SECRET_KEY=your-payme-key
 ```
 
-### 4. Database setup
+---
+
+# 🐘 PostgreSQL Setup
+
+## Database yaratish
 
 ```bash
-# PostgreSQL xizmati ishga tushirilgan bo'lishi kerak
-# Migration jarayonini boshlash
+createdb kafil_osago
+```
+
+---
+
+# 🔴 Redis Setup
+
+## Linux
+
+```bash
+sudo apt install redis-server
+```
+
+## MacOS
+
+```bash
+brew install redis
+```
+
+## Redis run
+
+```bash
+redis-server
+```
+
+---
+
+# 🗃 Migration
+
+```bash
+python manage.py makemigrations
+
 python manage.py migrate
 ```
 
-### 5. Static files
+---
 
-```bash
-python manage.py collectstatic --noinput
-```
-
-### 6. Superuser yaratish
+# 👤 Superuser yaratish
 
 ```bash
 python manage.py createsuperuser
 ```
 
-## 🔧 Konfiguratsiya
+---
 
-### PostgreSQL
+# ▶️ Projectni ishga tushirish
 
-```bash
-# Linux/Mac
-createdb kafil_osago
-createuser kafil_user
-psql kafil_osago
-
-# SQL da:
-ALTER USER kafil_user WITH PASSWORD 'password';
-GRANT ALL PRIVILEGES ON DATABASE kafil_osago TO kafil_user;
-```
-
-### Redis
-
-```bash
-# Linux
-sudo apt-get install redis-server
-redis-server
-
-# Mac
-brew install redis
-redis-server
-
-# Windows
-# Redis for Windows o'rnatish yoki WSL foydalanish
-```
-
-## 🏃 Development
-
-### Django runserver
+## Django Runserver
 
 ```bash
 python manage.py runserver
-# http://localhost:8000 da mavjud
 ```
 
-### Celery worker
+Project URL:
+
+```text
+http://127.0.0.1:8000/
+```
+
+---
+
+# ⚡ Celery Worker
 
 ```bash
 celery -A config worker -l info
 ```
 
-### Celery beat (scheduled tasks)
+---
+
+# ⏰ Celery Beat
 
 ```bash
 celery -A config beat -l info
 ```
 
-### Swagger Documentation
+---
 
-```
-http://localhost:8000/api/swagger/
-http://localhost:8000/api/redoc/
-```
+# 📚 API Documentation
 
-### Admin Panel
+## Swagger
 
-```
-http://localhost:8000/admin/
+```text
+http://127.0.0.1:8000/api/swagger/
 ```
 
-## 📚 API Endpoints
+## ReDoc
 
-### Authentication
+```text
+http://127.0.0.1:8000/api/redoc/
 ```
-POST /api/v1/auth/send_otp/
-POST /api/v1/auth/verify_otp/
-POST /api/v1/auth/refresh/
-```
-
-### User
-```
-GET /api/v1/users/
-GET /api/v1/users/profile/
-PATCH /api/v1/users/update_profile/
-```
-
-### OSAGO Policies
-```
-GET /api/v1/policies/
-POST /api/v1/policies/
-GET /api/v1/policies/{id}/
-POST /api/v1/policies/calculate_premium/
-POST /api/v1/policies/{id}/confirm_payment/
-POST /api/v1/policies/{id}/download_pdf/
-```
-
-### Payments
-```
-GET /api/v1/payments/
-GET /api/v1/payments/{id}/
-POST /api/v1/payments/check_status/
-POST /api/v1/payments/click_callback/
-```
-
-### Referrals
-```
-GET /api/v1/referrals/
-GET /api/v1/referrals/stats/
-GET /api/v1/referrals/link/
-```
-
-## 🗂️ Project Structure
-
-```
-kafil-osago/
-├── config/                 # Django configuration
-│   ├── settings.py        # Settings
-│   ├── urls.py            # URL routing
-│   ├── wsgi.py            # WSGI
-│   ├── celery.py          # Celery configuration
-│   └── __init__.py
-├── apps/
-│   ├── users/             # User authentication
-│   │   ├── models.py
-│   │   ├── views.py
-│   │   ├── serializers.py
-│   │   ├── services.py
-│   │   ├── urls.py
-│   │   └── admin.py
-│   ├── osago/             # OSAGO policies
-│   │   ├── models.py
-│   │   ├── views.py
-│   │   ├── serializers.py
-│   │   ├── tasks.py
-│   │   ├── urls.py
-│   │   ├── admin.py
-│   │   └── services/
-│   │       ├── kafil.py   # KAFIL API integration
-│   │       ├── policy.py  # Policy service
-│   │       └── business.py
-│   ├── payments/          # Payment processing
-│   │   ├── models.py
-│   │   ├── views.py
-│   │   ├── serializers.py
-│   │   ├── urls.py
-│   │   └── admin.py
-│   ├── referrals/         # Referral system
-│   │   ├── models.py
-│   │   ├── views.py
-│   │   ├── serializers.py
-│   │   ├── urls.py
-│   │   └── admin.py
-│   └── common/            # Shared utilities
-│       └── models.py
-├── media/                 # Generated PDFs, images
-├── logs/                  # Application logs
-├── manage.py
-├── requirements.txt
-├── .env.example
-└── README.md
-```
-
-## 🔐 Security
-
-- ✅ JWT authentication
-- ✅ Rate limiting (spam protection)
-- ✅ CORS configuration
-- ✅ Secure headers
-- ✅ Request validation
-- ✅ Environment variables for secrets
-- ✅ SQL injection prevention (ORM)
-- ✅ CSRF protection
-
-## 📊 Database Models
-
-### User
-- phone (unique)
-- full_name
-- is_phone_verified
-- referral_code
-- referred_by (foreign key)
-
-### Policy
-- user
-- policy_number
-- gov_number
-- tech_passport
-- premium
-- start_date, end_date
-- status
-- pdf_file
-- raw_response
-
-### Payment
-- policy
-- provider
-- transaction_id
-- amount
-- status
-- paid_at
-
-### Referral
-- referrer
-- referred_user
-- bonus_amount
-- status
-- completed_at
-
-### OTP
-- phone
-- code
-- expires_at
-- attempts
-- is_verified
-
-## 🚨 Error Handling
-
-Barcha errors professional JSON format'da qaytariladi:
-
-```json
-{
-  "detail": "Error message",
-  "code": "error_code"
-}
-```
-
-## 📝 Logging
-
-Logs `logs/debug.log` ga saqlanadi:
-
-```
-INFO 2024-05-07 12:00:00 Policy created successfully
-ERROR 2024-05-07 12:05:00 KAFIL API request failed
-```
-
-## 🧪 Testing
-
-```bash
-# Barcha tests
-pytest
-
-# Bitta test file
-pytest tests/test_auth.py
-
-# Coverage
-pytest --cov=apps
-```
-
-## 🐛 Debugging
-
-Django Debug Toolbar o'rnatish (development uchun):
-
-```bash
-pip install django-debug-toolbar
-```
-
-## 📈 Performance
-
-- Database indexing qo'shilgan
-- Caching (Redis) configured
-- Async tasks (Celery) integrated
-- Pagination default 20 items
-
-## 🔄 CI/CD
-
-GitHub Actions bilan deployment setup:
-
-```yaml
-name: Deploy
-on: [push]
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - name: Run tests
-        run: pytest
-```
-
-## 📞 Support
-
-Muammolar yoki savollar uchun:
-- Email: support@kafil.uz
-- Phone: +998 (XX) XXX-XX-XX
-
-## 📄 License
-
-MIT License - Copyright (c) 2024 KAFIL-SUG'URTA
-
-## 🙏 Contribution
-
-Ushbu projectga contributlar qabul qilinadi!
-
-1. Fork the repository
-2. Create your feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
-
-## 📚 Foydali linklar
-
-- [Django Documentation](https://docs.djangoproject.com/)
-- [Django REST Framework](https://www.django-rest-framework.org/)
-- [Celery Documentation](https://docs.celeryproject.io/)
-- [PostgreSQL Documentation](https://www.postgresql.org/docs/)
-- [JWT Authentication](https://django-rest-framework-simplejwt.readthedocs.io/)
 
 ---
 
-**Version**: 1.0.0  
-**Last Updated**: May 7, 2024  
-**Status**: Production Ready ✅
+# 🛡 Admin Panel
 
-#   k a f i l - o s a g o  
- 
+```text
+http://127.0.0.1:8000/admin/
+```
+
+---
+
+# 📡 API Endpoints
+
+# 🔐 Authentication
+
+```http
+POST /api/v1/auth/send-otp/
+
+POST /api/v1/auth/verify-otp/
+
+POST /api/v1/auth/refresh/
+```
+
+---
+
+# 👤 Users
+
+```http
+GET /api/v1/users/profile/
+
+PATCH /api/v1/users/update-profile/
+```
+
+---
+
+# 🚘 OSAGO Policies
+
+```http
+GET /api/v1/policies/
+
+POST /api/v1/policies/
+
+GET /api/v1/policies/{id}/
+
+POST /api/v1/policies/calculate/
+
+POST /api/v1/policies/{id}/confirm-payment/
+
+GET /api/v1/policies/{id}/download-pdf/
+```
+
+---
+
+# 💳 Payments
+
+```http
+GET /api/v1/payments/
+
+GET /api/v1/payments/{id}/
+
+POST /api/v1/payments/check-status/
+
+POST /api/v1/payments/callback/
+```
+
+---
+
+# 👥 Referrals
+
+```http
+GET /api/v1/referrals/
+
+GET /api/v1/referrals/stats/
+
+GET /api/v1/referrals/link/
+```
+
+---
+
+# 🗂 Project Structure
+
+```text
+kafil-osago/
+│
+├── apps/
+│   ├── users/
+│   ├── osago/
+│   ├── payments/
+│   ├── referrals/
+│   └── common/
+│
+├── config/
+│
+├── media/
+│
+├── logs/
+│
+├── requirements.txt
+│
+├── manage.py
+│
+└── README.md
+```
+
+---
+
+# 🔒 Security
+
+* JWT Authentication
+* Rate Limiting
+* Secure Headers
+* Request Validation
+* CORS Protection
+* SQL Injection Protection
+* CSRF Protection
+
+---
+
+# 📄 PDF Generation
+
+Tizim avtomatik ravishda:
+
+* QR code
+* Polis raqami
+* Sug'urta muddati
+* Avtomobil ma'lumotlari
+
+bilan PDF polis yaratadi.
+
+---
+
+# 📊 Database Models
+
+## User
+
+* full_name
+* phone
+* referral_code
+* referred_by
+
+## Policy
+
+* policy_number
+* gov_number
+* premium
+* status
+* pdf_file
+
+## Payment
+
+* provider
+* amount
+* status
+* transaction_id
+
+## Referral
+
+* referrer
+* referred_user
+* bonus_amount
+
+## OTP
+
+* phone
+* code
+* expires_at
+
+---
+
+# 🧪 Testing
+
+## All tests
+
+```bash
+pytest
+```
+
+## Coverage
+
+```bash
+pytest --cov=apps
+```
+
+---
+
+# 📈 Performance
+
+* Redis caching
+* Celery async tasks
+* Database indexes
+* Optimized queries
+* Pagination
+
+---
+
+# 📝 Logging
+
+Logs saqlanadi:
+
+```text
+logs/debug.log
+```
+
+---
+
+# 🔗 Foydali Linklar
+
+* Django Documentation
+* Django REST Framework
+* Celery Documentation
+* PostgreSQL Documentation
+* Redis Documentation
+
+---
+
+# 📄 License
+
+MIT License
+
+---
+
+# 👨‍💻 Developer
+
+Backend Developer:
+Mukhammadjon Arabov
+
+---
+
+# 🚀 Status
+
+✅ Production Ready
